@@ -1,0 +1,8 @@
+{
+  "name": "AI Job Hunter 2027",
+  "description": "AI-powered job discovery, 2027 eligibility filtering, ATS LaTeX resume generation, and Google Sheets application tracking for freshers and engineering graduates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

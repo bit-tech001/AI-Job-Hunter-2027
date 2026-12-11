@@ -1,0 +1,207 @@
+{
+  "entities": {
+    "CandidateProfile": {
+      "title": "CandidateProfile",
+      "description": "Verified B.Tech 2027 candidate profile, preferences, master resume text, and linked Google Sheet metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "location": { "type": "string", "maxLength": 120 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "githubUrl": { "type": "string", "maxLength": 300 },
+        "portfolioUrl": { "type": "string", "maxLength": 300 },
+        "collegeName": { "type": "string", "maxLength": 180 },
+        "degree": { "type": "string", "maxLength": 100 },
+        "specialization": { "type": "string", "maxLength": 120 },
+        "graduationYear": { "type": "integer" },
+        "cgpa": { "type": "string", "maxLength": 20 },
+        "preferredRoles": { "type": "array" },
+        "preferredLocations": { "type": "array" },
+        "freshnessHours": { "type": "integer" },
+        "dailyDigestTime": { "type": "string", "maxLength": 30 },
+        "masterResumeSummary": { "type": "string", "maxLength": 4000 },
+        "sheetId": { "type": "string", "maxLength": 200 },
+        "sheetUrl": { "type": "string", "maxLength": 500 },
+        "sheetTitle": { "type": "string", "maxLength": 160 },
+        "seededStarter": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fullName", "email", "degree", "specialization", "graduationYear", "createdAt", "updatedAt"]
+    },
+    "CandidateSkill": {
+      "title": "CandidateSkill",
+      "description": "Verified technical skill belonging to a candidate profile.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "enum": ["language", "framework", "database", "ai_ml", "tool"] },
+        "proficiency": { "type": "string", "enum": ["core", "intermediate", "familiar"] },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "category", "proficiency", "verified", "createdAt", "updatedAt"]
+    },
+    "CandidateExperience": {
+      "title": "CandidateExperience",
+      "description": "Verified internship, freelance work, software project, or certification.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "organization": { "type": "string", "maxLength": 140 },
+        "role": { "type": "string", "maxLength": 120 },
+        "experienceType": { "type": "string", "enum": ["internship", "freelance", "project", "certification"] },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "endDate": { "type": "string", "maxLength": 40 },
+        "summary": { "type": "string", "maxLength": 1200 },
+        "highlights": { "type": "array" },
+        "technologies": { "type": "array" },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "experienceType", "summary", "verified", "createdAt", "updatedAt"]
+    },
+    "DiscoveredJob": {
+      "title": "DiscoveredJob",
+      "description": "Discovered job opportunity with structured JD analysis, 2027 eligibility verdict, and 6-factor weighted match score.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "canonicalKey": { "type": "string", "maxLength": 300 },
+        "company": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "roleCategory": { "type": "string", "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 120 },
+        "workMode": { "type": "string", "enum": ["Remote", "Hybrid", "Onsite", "Unspecified"] },
+        "jobType": { "type": "string", "enum": ["Internship", "Full-time", "Intern + PPO"] },
+        "source": { "type": "string", "maxLength": 80 },
+        "jobUrl": { "type": "string", "maxLength": 600 },
+        "description": { "type": "string", "maxLength": 16000 },
+        "postedAt": { "type": "string", "maxLength": 40 },
+        "postedDateVerified": { "type": "boolean" },
+        "discoveredAt": { "type": "string", "maxLength": 40 },
+        "graduationBatch": { "type": "string", "maxLength": 80 },
+        "experienceRequired": { "type": "string", "maxLength": 100 },
+        "salaryOrStipend": { "type": "string", "maxLength": 120 },
+        "deadline": { "type": "string", "maxLength": 80 },
+        "eligibilityStatus": { "type": "string", "enum": ["eligible", "unverified", "ineligible"] },
+        "eligibilityReasons": { "type": "array" },
+        "requiredSkills": { "type": "array" },
+        "preferredSkills": { "type": "array" },
+        "responsibilities": { "type": "array" },
+        "matchScore": { "type": "integer" },
+        "matchBand": { "type": "string", "enum": ["High", "Medium", "Low"] },
+        "matchSummary": { "type": "string", "maxLength": 1500 },
+        "scoreBreakdown": { "type": "object" },
+        "matchingSkills": { "type": "array" },
+        "missingSkills": { "type": "array" },
+        "learningTips": { "type": "array" },
+        "recommendedResumeType": { "type": "string", "maxLength": 60 },
+        "isExpired": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "canonicalKey", "company", "role", "jobType", "source", "jobUrl", "eligibilityStatus", "matchScore", "matchBand", "createdAt", "updatedAt"]
+    },
+    "TailoredResume": {
+      "title": "TailoredResume",
+      "description": "Tailored ATS-friendly LaTeX and structured resume version linked to a specific job.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "company": { "type": "string", "maxLength": 140 },
+        "role": { "type": "string", "maxLength": 160 },
+        "resumeType": { "type": "string", "enum": ["SDE", "Full-stack", "Frontend", "Backend", "AI / GenAI", "Customer Engineer"] },
+        "latexContent": { "type": "string", "maxLength": 30000 },
+        "structuredContent": { "type": "object" },
+        "atsChecks": { "type": "array" },
+        "atsScore": { "type": "integer" },
+        "version": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "jobId", "company", "role", "resumeType", "latexContent", "atsScore", "version", "createdAt", "updatedAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Tracked job application across the 12-stage pipeline with approval status and Google Sheets sync state.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "resumeId": { "type": "string", "maxLength": 128 },
+        "company": { "type": "string", "maxLength": 140 },
+        "role": { "type": "string", "maxLength": 160 },
+        "jobUrl": { "type": "string", "maxLength": 600 },
+        "applicationStatus": {
+          "type": "string",
+          "enum": ["Discovered", "Analyzed", "Eligible", "Resume Generated", "Pending Review", "Approved", "Applied", "Assessment", "Interview", "Rejected", "Offer", "Withdrawn"]
+        },
+        "approvalStatus": { "type": "string", "enum": ["pending_review", "approved"] },
+        "coverLetter": { "type": "string", "maxLength": 6000 },
+        "outreachMessage": { "type": "string", "maxLength": 2000 },
+        "draftAnswers": { "type": "string", "maxLength": 4000 },
+        "appliedAt": { "type": "string", "maxLength": 40 },
+        "sheetSyncedAt": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "jobId", "company", "role", "applicationStatus", "approvalStatus", "createdAt", "updatedAt"]
+    },
+    "DigestNotification": {
+      "title": "DigestNotification",
+      "description": "Daily job digest or deadline notification for the candidate.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "notificationType": { "type": "string", "enum": ["daily_digest", "high_match", "deadline", "system"] },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "metrics": { "type": "object" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "notificationType", "summary", "read", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/CandidateProfile" },
+      "description": "Private candidate profile, preferences, and Google Sheet link keyed by Firebase UID."
+    },
+    "/users/{userId}/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/CandidateSkill" },
+      "description": "Candidate verified technical skills."
+    },
+    "/users/{userId}/experiences/{experienceId}": {
+      "schema": { "$ref": "#/entities/CandidateExperience" },
+      "description": "Candidate verified internships, freelancing, projects, and certifications."
+    },
+    "/users/{userId}/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/DiscoveredJob" },
+      "description": "Discovered and analyzed jobs with 2027 eligibility and weighted match scores."
+    },
+    "/users/{userId}/resumes/{resumeId}": {
+      "schema": { "$ref": "#/entities/TailoredResume" },
+      "description": "Tailored ATS LaTeX and print-ready resume versions linked to jobs."
+    },
+    "/users/{userId}/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Application pipeline records with manual approval gate and Google Sheets sync metadata."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/DigestNotification" },
+      "description": "Daily digest summaries and deadline reminders."
+    }
+  }
+}
